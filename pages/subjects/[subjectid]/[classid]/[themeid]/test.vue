@@ -142,9 +142,17 @@ const showOverlayAd = () => {
     if (!proPermissions.value.show_ads) return;
     if (!overlayActive || overlayRequested) return;
 
-    const w = window as any;
-    const platform = w.Telegram?.WebApp?.platform;
+const w = window as any;
+const platform = w.Telegram?.WebApp?.platform;
 
+const telegramUserId = w.Telegram?.WebApp?.initDataUnsafe?.user?.id;
+const tgUid =
+    typeof telegramUserId === "number" &&
+    Number.isSafeInteger(telegramUserId) &&
+    telegramUserId > 0
+        ? String(telegramUserId)
+        : undefined;
+    
     if (!["android", "android_x", "ios"].includes(platform)) return;
 
     const screenWidth = window.screen.width;
@@ -164,6 +172,7 @@ const showOverlayAd = () => {
                     blockId: OVERLAY_BLOCK_ID,
                     type: "overlay",
                     platform: "touch",
+                    ...(tgUid ? { tgUid } : {}),
                     onClose: () => {
                         console.log("Overlay closed");
                     },
