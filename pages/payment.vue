@@ -34,12 +34,17 @@ onMounted(() => {
             <div class="bg-transparent dark:bg-primary w-1/2 h-18 rounded-md" @click="navigateTo('https://payme.uz/fallback/merchant/?id=6694e98072bc9a1487f1c636', { open: { target: '_blank' }, external: true })">
                 <img src="/assets/images/payme.png" alt="">
             </div> -->
-			<p class="font-bold mt-20">
+			<p class="font-bold mt-4">
 				Balans:
 				{{ new Intl.NumberFormat("uz-Uz").format(parseInt(balance)) }}
 			</p>
 			<p class="font-bold">ID: {{ miniApp.initDataUnsafe.user?.id }}</p>
 
+			<p class="text-sm italic text-center mt-2 mb-2">
+    ✅Balansga o'tkazilgan kamida 100 000 so'mlik mablag' uchun
+    <strong>100% bonus</strong> beriladi.
+            </p>
+			
 			<Separator />
 			<p class="text-xl font-bold">Karta orqali to'lov qilish:</p>
 			<span class="font-bold font-mono">9860 1606 3300 9842</span>
@@ -53,6 +58,11 @@ onMounted(() => {
 				>
 				ga yuboring.
 			</span>
+			<p class="text-sm italic text-center mt-4">
+    ❗️Balansga o'tkazilgan mablag' qaytarilmaydi,
+    boshqa foydalanuvchi balansiga ham o'tkazilmaydi.
+    Faqat o'zingiz uchun ilovada foydalanasiz.
+          </p>
 		</div>
 	</div>
 </template>
