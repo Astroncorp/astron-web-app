@@ -185,7 +185,7 @@ onMounted(() => {
 				</DialogHeader>
 				<div class="space-y-4 text-center text-base leading-relaxed">
 					<p>Ushbu funksiyadan foydalanish uchun "PRO" statusini faollashtiring.</p>
-					<p class="italic">"PRO" obunasi oyiga - 25 000 so‘m</p>
+					<p class="italic">"PRO" obunasi oyiga - 45 000 so‘m</p>
 					<p class="italic">Faollashtirish uchun adminga murojaat qiling</p>
 				</div>
 			</DialogContent>
